@@ -1,0 +1,61 @@
+﻿
+@{
+    Layout = "firstmaster";
+}
+
+<div class="min-h-[80vh] flex items-center justify-center p-6">
+
+    <div class="card w-full max-w-lg bg-base-200 border border-base-300 shadow-xl rounded-2xl">
+
+        <div class="card-body p-8">
+
+            <h1 class="text-3xl font-bold text-center mb-2">
+               Adminstration Sign Up
+            </h1>
+
+            <p class="text-center text-base-content/60 mb-4">
+                Create your System Adminstration Account
+            </p>
+
+            <div class="divider"></div>
+
+            <form action="/Login/AdminSignUp" method="post" class="space-y-4">
+
+                <div>
+                    <label class="label font-semibold">Name</label>
+                    <input type="text" name="Name"
+                           placeholder="Enter your Name"
+                           class="input input-bordered w-full" />
+                </div>
+
+                <div>
+                    <label class="label font-semibold">Mobile Number</label>
+                    <input type="number" name="Mobile"
+                           placeholder="Enter your Mobile Number"
+                           class="input input-bordered w-full" />
+                </div>
+
+                <div>
+                    <label class="label font-semibold">Email</label>
+                    <input type="email" name="Email"
+                           placeholder="Enter your Email"
+                           class="input input-bordered w-full" />
+                </div>
+
+                <div>
+                    <label class="label font-semibold">Password</label>
+                    <input type="password" name="Password"
+                           placeholder="Enter your Password"
+                           class="input input-bordered w-full" />
+                </div>
+
+                <button type="submit" class="btn btn-success w-full mt-4">
+                    Register
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

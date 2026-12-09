@@ -1,0 +1,65 @@
+﻿@* 
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+@{
+}
+
+<h1>
+    this is student home page you need to solve the mcq paper  </h1>
+
+
+    <a href="/home/QuestionPaper"> click to see the paper</a>
+
+
+    <hr>
+    <hr>
+
+<a href="/home/ResultPage"> click to see the paper</a> *@
+
+
+
+@{
+    Layout = "firstmaster";
+}
+
+<div class="min-h-[75vh] flex items-center justify-center p-6">
+
+    <div class="card w-full max-w-xl bg-base-200 border border-base-300 shadow-xl rounded-2xl">
+
+        <div class="card-body items-center text-center p-8">
+
+            <div class="text-5xl mb-3">
+                📝
+            </div>
+
+            <h1 class="text-3xl font-bold">
+                Student Dashboard
+            </h1>
+
+            <p class="text-base-content/70 mt-2">
+                Welcome! You can attend your MCQ examination and check your results here.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="w-full space-y-4">
+
+                <a href="/home/QuestionPaper"
+                   class="btn btn-primary w-full">
+                    <span>📝</span>
+                    Solve MCQ Paper
+                </a>
+
+                <a href="/home/ResultPage"
+                   class="btn btn-success w-full">
+                    <span>📊</span>
+                    View Your Result
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

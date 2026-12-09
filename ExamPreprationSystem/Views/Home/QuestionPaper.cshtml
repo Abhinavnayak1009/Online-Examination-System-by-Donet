@@ -1,0 +1,254 @@
+﻿
+
+
+@{
+    Layout = "firstmaster";
+    int i = 0;
+}
+
+<form action="/home/SubmitQuestionPaper" method="post">
+
+    @foreach (var e in Model)
+    {
+        <h3>@e.Title</h3>
+
+        <p>A. @e.Option1</p>
+        <p>B. @e.Option2</p>
+        <p>C. @e.Option3</p>
+        <p>D. @e.Option4</p>
+
+        <input type="hidden" name="s[@i].Title" value="@e.Title" />
+        <input type="hidden" name="s[@i].Option1" value="@e.Option1" />
+        <input type="hidden" name="s[@i].Option2" value="@e.Option2" />
+        <input type="hidden" name="s[@i].Option3" value="@e.Option3" />
+        <input type="hidden" name="s[@i].Option4" value="@e.Option4" />
+
+        <label>
+            <input type="radio" name="s[@i].Choice" value="A" required /> A
+        </label>
+
+        <label>
+            <input type="radio" name="s[@i].Choice" value="B" /> B
+        </label>
+
+        <label>
+            <input type="radio" name="s[@i].Choice" value="C" /> C
+        </label>
+
+        <label>
+            <input type="radio" name="s[@i].Choice" value="D" /> D
+        </label>
+
+        <hr />
+
+        i++;
+    }
+
+    <button type="submit">Submit Answers</button>
+
+</form>
+
+
+
+@* @{
+    Layout = "firstmaster";
+}
+
+<form action="/" method="post">
+   <h1>Question paper </h1>
+    <table class="table">
+        @foreach(var e in Model)
+        {
+            
+                <tr>@e.Title</tr>
+                <tr>@e.Option1</tr>
+                <tr>@e.Option2</tr>
+                <tr>@e.Option3</tr>
+                 <tr>@e.Option4</tr>
+
+                <tr>
+                    <label>Correct Option</label>
+                    <input type="radio" name="choice" value="" /> A
+                    <input type="radio" name="choice" value="" /> B
+                    <input type="radio" name="choice" value="" /> C
+                    <input type="radio" name="choice" value="" /> D
+
+                </tr>
+
+             
+
+                
+        }
+
+
+        <input type="Submit"  value="" class="btn btn-success" />
+    </table>
+
+
+</form>
+
+
+
+
+
+@{
+    Layout = "firstmaster";
+    int qNo = 1;
+}
+
+<div class="max-w-3xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center">Question Paper</h1>
+
+    <form action="/home/SubmitQuestionPaper/" method="post" class="space-y-6">
+        @foreach (var e in Model)
+        {
+            <div class="card bg-base-100 border border-base-300 shadow-sm">
+                <div class="card-body">
+                    <!-- Question Title -->
+                    <h2 class="card-title text-lg">
+                        Q@(qNo). @e.Title
+                    </h2>
+
+                    <!-- Options List -->
+                    <div class="space-y-1 my-2 text-base">
+                        <p><strong>A.</strong> @e.Option1</p>
+                        <p><strong>B.</strong> @e.Option2</p>
+                        <p><strong>C.</strong> @e.Option3</p>
+                        <p><strong>D.</strong> @e.Option4</p>
+                    </div>
+
+                    <div class="divider my-1"></div>
+
+                    <!-- Correct Option Radio Buttons (Unique name per question) -->
+                    <div class="flex flex-wrap items-center gap-6">
+                        <span class="font-semibold">Correct Option:</span>
+
+                        <label class="label cursor-pointer gap-2">
+                            <input type="radio" name="choice" value="A" class="radio radio-primary radio-sm" />
+                            <span class="label-text font-medium">A</span>
+                        </label>
+
+                        <label class="label cursor-pointer gap-2">
+                            <input type="radio" name="choice"" value="B" class="radio radio-primary radio-sm" />
+                            <span class="label-text font-medium">B</span>
+                        </label>
+
+                        <label class="label cursor-pointer gap-2">
+                            <input type="radio" name="choice" value="C" class="radio radio-primary radio-sm" />
+                            <span class="label-text font-medium">C</span>
+                        </label>
+
+                        <label class="label cursor-pointer gap-2">
+                            <input type="radio" name="choice" value="D" class="radio radio-primary radio-sm" />
+                            <span class="label-text font-medium">D</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            qNo++;
+        }
+
+        <!-- Submit Button -->
+        <div class="flex justify-end mt-6">
+            <input type="submit" value="Submit Answers" class="btn btn-success px-8" />
+        </div>
+    </form>
+</div> *@
+@* 
+@{
+    Layout = "firstmaster";
+   
+    int qNo = 1;
+}
+
+<div class="max-w-3xl mx-auto p-6">
+
+    <h1 class="text-3xl font-bold text-center mb-8">
+        Question Paper
+    </h1>
+
+    <form action="/home/SubmitQuestionPaper" method="post" class="space-y-6">
+
+        @foreach (var e in Model)
+        {
+            <div class="card bg-base-100 border border-base-300 shadow-md rounded-xl">
+
+                <div class="card-body">
+
+                    <h2 class="card-title text-lg font-bold">
+                        Q@(qNo). @e.Title
+                    </h2>
+
+                    <div class="space-y-3 mt-3">
+
+                        <div class="bg-base-200 p-3 rounded-lg">
+                            <strong class="text-primary">A.</strong> @e.Option1
+                        </div>
+
+                        <div class="bg-base-200 p-3 rounded-lg">
+                            <strong class="text-primary">B.</strong> @e.Option2
+                        </div>
+
+                        <div class="bg-base-200 p-3 rounded-lg">
+                            <strong class="text-primary">C.</strong> @e.Option3
+                        </div>
+
+                        <div class="bg-base-200 p-3 rounded-lg">
+                            <strong class="text-primary">D.</strong> @e.Option4
+                        </div>
+
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <h3 class="font-semibold mb-2">
+                        Select Your Answer
+                    </h3>
+
+                    <div class="flex flex-wrap gap-6">
+
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="s[@i].Choice" value="A" required class="radio radio-primary" />
+                            Option A
+                        </label>
+
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="s[@i].Choice" value="B" class="radio radio-primary" />
+                            Option B
+                        </label>
+
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="s[@i].Choice" value="C" class="radio radio-primary" />
+                            Option C
+                        </label>
+
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="s[@i].Choice" value="D" class="radio radio-primary" />
+                            Option D
+                        </label>
+
+                    </div>
+
+                    <input type="hidden" name="s[@i].Title" value="@e.Title" />
+                    <input type="hidden" name="s[@i].Option1" value="@e.Option1" />
+                    <input type="hidden" name="s[@i].Option2" value="@e.Option2" />
+                    <input type="hidden" name="s[@i].Option3" value="@e.Option3" />
+                    <input type="hidden" name="s[@i].Option4" value="@e.Option4" />
+
+                </div>
+            </div>
+
+            i++;
+            qNo++;
+        }
+
+        <div class="flex justify-center mt-8">
+            <button type="submit" class="btn btn-success btn-wide">
+                Submit Answers
+            </button>
+        </div>
+
+    </form>
+
+</div> *@

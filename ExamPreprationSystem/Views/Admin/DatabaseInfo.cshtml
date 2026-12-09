@@ -1,0 +1,231 @@
+﻿
+@{
+    Layout = "firstmaster";
+ }   
+
+@*         <table>
+
+            <tbody>
+    <tr>
+        <td>ID</td>
+        <td>Name</td>
+            <td>Email</td>
+            <td>Modile</td>
+    </tr>
+
+
+    @foreach(var e  in Model.Students){
+        <tr>
+            <td>@e.Id</td>
+            <td>@e.Name</td>
+            <td>@e.Email</td>
+            <td>@e.Mobile</td>
+        </tr>
+    }
+
+        </tbody>
+</table>
+
+
+    <table>
+
+        <tbody>
+            <tr>
+                <td>ID</td>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Modile</td>
+            </tr>
+
+
+            @foreach (var e in Model.Teachers)
+            {
+                <tr>
+                    <td>@e.Id<td>
+                    <td>@e.Name</td>
+                    <td>@e.Email</td>
+                    <td>@e.Mobile</td>
+                </tr>
+            }
+
+        </tbody>
+    </table> *@
+
+@* 
+<div class="overflow-x-auto bg-white text-black  ">
+  
+<div class="overflow-x-auto border border-black rounded-box">
+            <table class="table">
+                <!-- head -->
+            <thead class="bg-white text-black">
+            <tr>
+                <td>ID</td>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Modile</td>
+            </tr>
+                </thead>
+        <tbody>
+            
+
+
+            @foreach (var e in Model.Students)
+            {
+                <tr>
+                    <td>@e.Id</td>
+                    <td>@e.Name</td>
+                    <td>@e.Email</td>
+                    <td>@e.Mobile</td>
+                </tr>
+            }
+
+        </tbody>
+            </table>
+        </div>
+
+
+
+        
+        <br />
+
+
+
+
+
+
+<br /> 
+<br />
+<br />
+<br />
+
+                
+    <div class="overflow-x-auto  border border-black rounded-box ">
+        <table class="table [&_tr]:divide-x [&_tr]:divide-black">
+        <!-- head -->
+            <thead class="bg-white text-black">
+            <tr>
+                <td>ID</td>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Modile</td>
+            </tr>
+        </thead>
+        <tbody>
+            
+
+
+            @foreach (var e in Model.Teachers)
+            {
+                <tr>
+                    <td>@e.Id</td>
+                    <td>@e.Name</td>
+                    <td>@e.Email</td>
+                    <td>@e.Mobile</td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+</div> *@
+
+
+
+                
+<div class="max-w-6xl mx-auto p-6 space-y-10 bg-base-100">
+   
+
+
+    <!-- Students Table -->
+    <div>
+        <h2 class="text-2xl font-bold mb-4">Student List</h2>
+
+        <div class="overflow-x-auto border border-base-300 rounded-xl shadow-md">
+            <form action="/admin/StudentDelete" method="post">
+            <table class="table table-zebra w-full">
+                <thead class="bg-primary text-primary-content">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Remove student</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var e in Model.Students)
+                    {
+
+                        <tr class="hover">
+                            <td>@e.Id</td>
+                            <td class="font-semibold">@e.Name</td>
+                            <td>@e.Email</td>
+                            <td>@e.Mobile</td>
+
+                        <td>
+                            <form action="/admin/StudentDelete" method="post">
+                            <input type="hidden" value="@e.Id"  name="Id"/>    
+                            <button type="submit" class="btn btn-danger">DELETE</button>
+                            </form>
+                        </td>
+
+                              @*   <td> <a href="/admin/studentDelete/@e.Id" class="btn btn-danger">
+                                        Delete
+                                    </a>
+                                    </td> *@
+                                @* <td><input type="Sumbit" value="Delete" class="btn btn-danger bg-red-100" /> </td> *@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            </form>
+        </div>
+    </div>
+
+    
+    <!-- Teachers Table -->
+    <div>
+        <h2 class="text-2xl font-bold mb-4">Teacher List</h2>
+
+
+        
+
+       
+        <div class="overflow-x-auto border border-base-300 rounded-xl shadow-md">
+            <form action="/admin/TeacherDelete" method="post">
+            <table class="table table-zebra w-full">
+                <thead class="bg-secondary text-secondary-content">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                            <th>Remove Teacher</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var e in Model.Teachers)
+                    {
+                        <tr class="hover">
+                            <td>@e.Id</td>
+                            <td class="font-semibold">@e.Name</td>
+                            <td>@e.Email</td>
+                            <td>@e.Mobile</td>
+                                <td>
+                                    <a href="/admin/TeacherDelete/@e.Id" class="btn btn-danger">
+                                        Delete
+                                    </a>
+                                </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            
+            </form>
+    
+        </div>
+    </div>
+</div>

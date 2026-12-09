@@ -1,0 +1,8 @@
+﻿
+
+@import "tailwindcss";
+
+@plugin "daisyui";
+
+/* Scan Razor views */
+@source "../Views";

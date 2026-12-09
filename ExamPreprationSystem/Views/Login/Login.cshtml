@@ -1,0 +1,167 @@
+﻿@* @{
+    Layout= "firstmaster";
+}
+
+
+
+<div class="overflow-x-auto bg-white text-black  ">
+  
+    <div class="overflow-x-auto border border-black rounded-box">
+
+        <form action="/Home/Login" method="post">
+            
+
+            
+
+            <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 ">
+                <legend class="fieldset-legend">Login</legend>
+
+                <label class="label">Email</label>
+                <input type="email" class="input" placeholder="Email" Name="Email"    />
+
+                <label class="label">Password</label>
+                <input type="password" class="input" placeholder="Password" Name="Password" />
+
+
+                <label class="label">Select role</label>
+
+                <label class="label">Student</label>
+                <input type="radio" name="role" value="student" placeholder="student" />
+
+               
+                                <label class="label">Teacher role</label>
+                                <input type="radio" name="role" value="teacher"  placeholder="Teacher"/>
+
+                <button class="btn btn-neutral mt-4">Login</button>
+            </fieldset>
+        
+        </form>
+
+
+
+
+
+        <form action="/home/ChoiceForSignin">
+
+           
+            <h1>If you are not Register please register </h1>
+    <label>Select role</label>
+
+    <input type="radio" name="role" value="student" /> Student
+
+    <input type="radio" name="role" value="teacher" /> Teacher
+
+           
+            <input type="submit" class="btn btn-success" />
+        </form>
+ 
+
+        </div>
+        </div>
+
+
+ *@
+
+                
+@{
+    Layout = "firstmaster";
+}
+
+<div class="min-h-[80vh] flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md space-y-6">
+
+        <!-- Login Form -->
+        <form action="/Login/Login" method="post">
+
+            <fieldset class="fieldset bg-base-200 border border-base-300 rounded-2xl p-6 shadow-lg">
+
+                <legend class="fieldset-legend text-xl font-bold px-2">
+                    Login
+                </legend>
+
+                <label class="label font-semibold">Email</label>
+                <input type="email" class="input input-bordered w-full"
+                       placeholder="Enter your email" name="Email" />
+
+                <label class="label font-semibold mt-2">Password</label>
+                <input type="password" class="input input-bordered w-full"
+                       placeholder="Enter your password" name="Password" />
+
+                <label class="label font-semibold mt-3">Select Role</label>
+
+                <div class="flex gap-6 items-center">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="role" value="student"
+                               class="radio radio-primary" />
+                        Student
+                    </label>
+
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="role" value="teacher"
+                               class="radio radio-primary" />
+                        Teacher
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="role" value="admin"
+                               class="radio radio-primary" />
+                        Adminstration
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full mt-5">
+                    Login
+                </button>
+
+            </fieldset>
+
+        </form>
+
+        <!-- Registration Form -->
+        <form action="/Login/ChoiceForSignin" method="get">
+
+            <div class="card bg-base-200 border border-base-300 shadow-md">
+                <div class="card-body">
+
+                    <h2 class="card-title text-lg">
+                        New User?
+                    </h2>
+
+                    <p class="text-sm opacity-70">
+                        If you are not registered, please register first.
+                    </p>
+
+                    <label class="label font-semibold mt-2">
+                        Select Role
+                    </label>
+
+                    <div class="flex gap-6">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="role" value="student"
+                                   class="radio radio-success" />
+                            Student
+                        </label>
+
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="role" value="teacher"
+                                   class="radio radio-success" />
+                            Teacher
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="role" value="admin"
+                                   class="radio radio-success" />
+                           Adminstration
+                        </label>
+                    </div>
+
+                    <input type="submit" value="Register"
+                           class="btn btn-success w-full mt-4" />
+
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

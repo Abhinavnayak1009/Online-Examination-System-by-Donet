@@ -1,0 +1,94 @@
+﻿@* @{
+    Layout = "firstmaster";
+
+}
+
+
+
+    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+        <legend class="fieldset-legend">Add Question</legend>
+
+
+        
+    <form action="/home/AddQuestions" method="post">
+        <label class="label">Please Enter Question Here</label>
+        <input type="text" class="input" placeholder="My awesome page" name="Title" />
+
+        <label class="label">Provide First Option  A </label>
+        <input type="text" class="input" placeholder="my-awesome-page" name="Option1" />
+
+        <label class="label">Provide First Option  B </label>
+        <input type="text" class="input" placeholder="my-awesome-page" name="Option2" />
+
+
+        <label class="label">Provide First Option  C </label>
+        <input type="text" class="input" placeholder="my-awesome-page" name="Option3" />
+
+        <label class="label">Provide First Option  D </label>
+        <input type="text" class="input" placeholder="my-awesome-page" name="Option4" />
+
+        <label class="label">Provide Right Option </label>
+        <input type="text" class="input" placeholder="my-awesome-page" name="RightOption" />
+
+       <input  type="submit" class="btn btn-success" />
+
+    </form>
+    </fieldset>
+    
+
+
+    <h1>For see the List of question question press one</h1>
+    <botton class="btn btn-success">  <a href="https://localhost:7056/home/TeacherHomePage"> Home Page</a> </botton> *@
+
+
+        
+@{
+    Layout = "firstmaster";
+}
+
+<div class="max-w-xl mx-auto p-6">
+
+    <fieldset class="fieldset bg-base-200 border border-base-300 rounded-box p-6 shadow-md">
+
+        <legend class="fieldset-legend text-xl font-bold">
+            Add Question
+        </legend>
+
+        <form action="/home/AddQuestions" method="post" class="space-y-3">
+
+            <label class="label font-semibold">Please Enter Question Here</label>
+            <input type="text" class="input input-bordered w-full" placeholder="Enter Question" name="Title" />
+
+            <label class="label font-semibold">Provide First Option A</label>
+            <input type="text" class="input input-bordered w-full" placeholder="Enter Option A" name="Option1" />
+
+            <label class="label font-semibold">Provide First Option B</label>
+            <input type="text" class="input input-bordered w-full" placeholder="Enter Option B" name="Option2" />
+
+            <label class="label font-semibold">Provide First Option C</label>
+            <input type="text" class="input input-bordered w-full" placeholder="Enter Option C" name="Option3" />
+
+            <label class="label font-semibold">Provide First Option D</label>
+            <input type="text" class="input input-bordered w-full" placeholder="Enter Option D" name="Option4" />
+
+            <label class="label font-semibold">Provide Right Option</label>
+            <input type="text" class="input input-bordered w-full" placeholder="Enter A, B, C or D" name="RightOption" />
+
+            <input type="submit" value="Add Question" class="btn btn-success w-full mt-4" />
+
+        </form>
+
+    </fieldset>
+
+    <div class="text-center mt-6 space-y-3">
+        <h2 class="text-lg font-semibold">
+            Want to see the list of questions?
+        </h2>
+
+        <a href="https://localhost:7056/home/TeacherHomePage"
+           class="btn btn-primary">
+            Home Page
+        </a>
+    </div>
+
+</div>

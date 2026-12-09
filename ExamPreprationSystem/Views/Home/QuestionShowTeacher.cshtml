@@ -1,0 +1,110 @@
+﻿@* @{
+    Layout = "firstmaster";
+}
+
+
+<div class="overflow-x-auto bg-white text-black  ">
+  
+    <div class="overflow-x-auto border border-black rounded-box">
+        <table class="table">
+            
+         <thead>
+                <tr>
+                    <td>Title</td>
+                    <td>Option A</td>
+                    <td>Option B</td>
+                    <td>Option C</td>
+                    <td>Option D</td>
+                    <td>Right Option</td>
+                </tr>
+         </thead>
+    
+
+         <tbody>
+
+                @foreach(var e in Model)
+                {
+                    <tr>
+                        <td>@e.Title</td>
+                        <td>@e.Option1</td>
+                        <td>@e.Option2</td>
+                        <td>@e.Option3</td>
+                        <td>@e.Option4</td>
+                        <td>@e.RightOption</td>
+                    </tr>
+                }
+
+         </tbody>
+
+
+
+
+
+            </table>
+
+
+
+            </div>
+
+            </div> *@
+
+
+
+
+                
+@{
+    Layout = "firstmaster";
+}
+
+<div class="max-w-7xl mx-auto p-6">
+
+    <h1 class="text-3xl font-bold text-center mb-6">
+        Question List
+    </h1>
+
+    <div class="overflow-x-auto border border-base-300 rounded-xl shadow-md">
+
+        <table class="table table-zebra w-full">
+
+            <thead class="bg-primary text-primary-content">
+                <tr>
+                    <th>Title</th>
+                    <th>Option A</th>
+                    <th>Option B</th>
+                    <th>Option C</th>
+                    <th>Option D</th>
+                    <th>Right Option</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var e in Model)
+                {
+                    <tr class="hover">
+
+                        <td class="font-semibold min-w-48">
+                            @e.Title
+                        </td>
+
+                        <td>@e.Option1</td>
+                        <td>@e.Option2</td>
+                        <td>@e.Option3</td>
+                        <td>@e.Option4</td>
+
+                        <td>
+                            <span class="badge badge-success font-bold">
+                                @e.RightOption
+                            </span>
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

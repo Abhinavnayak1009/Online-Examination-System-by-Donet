@@ -1,0 +1,65 @@
+﻿
+
+
+@{
+    Layout = "firstmaster";
+}
+
+<div class="min-h-[75vh] flex items-center justify-center p-6">
+
+    <div class="card w-full max-w-xl bg-base-200 border border-base-300 shadow-xl rounded-2xl">
+
+        <div class="card-body items-center text-center p-8">
+
+            <div class="text-5xl mb-3">
+                👨‍🏫
+            </div>
+
+            <h1 class="text-3xl font-bold">
+                Teacher Dashboard
+            </h1>
+
+            <p class="text-base-content/70 mt-2">
+                Welcome to your dashboard. Manage your examination questions here.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="w-full space-y-5">
+
+                <div class="bg-base-100 rounded-xl p-5 border border-base-300">
+                    <h2 class="text-lg font-semibold mb-3">
+                        Add New Questions
+                    </h2>
+
+                    <p class="text-sm text-base-content/60 mb-4">
+                        Create and add MCQ questions with four options and the correct answer.
+                    </p>
+
+                    <a href="https://localhost:7056/home/addquestions"
+                       class="btn btn-success w-full">
+                        + Add Question
+                    </a>
+                </div>
+
+                <div class="bg-base-100 rounded-xl p-5 border border-base-300">
+                    <h2 class="text-lg font-semibold mb-3">
+                        Manage Questions
+                    </h2>
+
+                    <p class="text-sm text-base-content/60 mb-4">
+                        View the list of all questions added to the examination.
+                    </p>
+
+                    <a href="https://localhost:7056/home/QuestionShowTeacher"
+                       class="btn btn-primary w-full">
+                        View Question List
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

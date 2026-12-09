@@ -1,0 +1,91 @@
+﻿@* @{
+    Layout = "firstmaster";
+    int i = 0;
+}
+
+<form action="/home/SubmitQuestionPaper" method="post">
+
+    @foreach (var e in Model)
+    {
+        <h3>@e.Title</h3>
+
+        <p>A. @e.Option1</p>
+        <p>B. @e.Option2</p>
+        <p>C. @e.Option3</p>
+        <p>D. @e.Option4</p>
+
+       <p>
+           if(@e.QuestionL)
+       </p>
+       
+
+        <hr />
+
+        i++;
+    }
+
+    <button type="submit">Submit Answers</button>
+
+</form> *@
+
+
+
+
+
+
+@using ExamPreprationSystem.Models
+
+@{
+    Layout = "firstmaster";
+    var AnswerList = ViewBag.AnswerList as List<StudentAnswer>;
+    int score = 0;
+}
+
+<div class="max-w-3xl mx-auto p-6">
+
+    <h1 class="text-3xl font-bold text-center mb-6">
+        Exam Result
+    </h1>
+
+    @foreach (var e in Model)
+    {
+        var answer = AnswerList.FirstOrDefault(a => a.Id == e.Id);
+
+        <div class="card bg-base-100 border border-base-300 shadow-sm mb-4">
+            <div class="card-body">
+
+                <h3 class="font-bold">@e.Title</h3>
+
+                <p>A. @e.Option1</p>
+                <p>B. @e.Option2</p>
+                <p>C. @e.Option3</p>
+                <p>D. @e.Option4</p>
+
+                @if (answer != null && answer.Choice == e.RightOption)
+                {
+                    score++;
+
+                    <p class="text-success font-bold">
+                        Your Answer: @answer.Choice - Correct Answer
+                    </p>
+                }
+                else
+                {
+                    <p class="text-error font-bold">
+                        Your Answer: @(answer?.Choice ?? "Not Attempted") - Wrong Answer
+                    </p>
+
+                    <p class="text-success">
+                        Correct Option: @e.RightOption
+                    </p>
+                }
+
+            </div>
+        </div>
+    }
+
+    <h2 class="text-2xl font-bold text-center mt-6">
+        Your Score: @score / @Model.Count
+    </h2>
+
+</div>
